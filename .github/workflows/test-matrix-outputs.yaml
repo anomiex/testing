@@ -53,7 +53,7 @@ jobs:
           FOO: ${{ needs.run-matrix.outputs.foo }}
           BAR: ${{ needs.run-matrix.outputs.bar }}
           BAZ: ${{ needs.run-matrix.outputs.baz }}
-          VALS: ${{ toJSON( needs.run-matrix.outputs ) }}
+          VALS: ${{ toJSON( needs.run-matrix ) }}
         run: |
           echo "A=$A B=$B X=$X"
           echo "VALS=$VALS"
