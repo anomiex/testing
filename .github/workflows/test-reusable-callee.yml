@@ -30,3 +30,7 @@ jobs:
         with:
           name: caller-test.txt
       - run: cat caller-test.txt
+      - name: 'context'
+        env:
+          E: ${{ toJson( github ) }}
+        run: echo "$E"
