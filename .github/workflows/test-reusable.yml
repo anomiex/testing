@@ -18,7 +18,7 @@ jobs:
   call-workflow:
     name: ''
     needs: [ artifact ]
-    uses: ./.github/workflows/test-reusable-callee.yml
+    uses: $/.github/workflows/test-reusable-callee.yml
 
   check:
     name: Check
