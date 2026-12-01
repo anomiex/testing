@@ -16,6 +16,8 @@ jobs:
       foo: ${{ steps.foo.conclusion == 'success' && 'true' || '' }}
       bar: ${{ steps.bar.conclusion == 'success' && 'true' || '' }}
       baz: ${{ steps.foo.outputs.baz }}
+      name: Job ${{ matrix.var }}
+      status: ${{ job.status }}
 
     steps:
       - name: output
@@ -54,7 +56,9 @@ jobs:
           BAR: ${{ needs.run-matrix.outputs.bar }}
           BAZ: ${{ needs.run-matrix.outputs.baz }}
           VALS: ${{ toJSON( needs.run-matrix ) }}
+          NEEDS: ${{ toJSON( needs ) }}
         run: |
           echo "A=$A B=$B X=$X"
           echo "VALS=$VALS"
+          echo "NEEDS=$NEEDS"
           echo "FOO=$FOO BAR=$BAR BAZ=$BAZ"
