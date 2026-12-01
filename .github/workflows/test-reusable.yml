@@ -19,7 +19,17 @@ jobs:
   call-workflow:
     name: 'Sub'
     needs: [ artifact ]
+    if: ${{ ! cancelled() && needs.artifact.result == 'success' }}
     uses: $/.github/workflows/test-reusable-callee.yml
+
+  xxx:
+    name: 'XXX'
+    runs-on: ubuntu-latest
+    needs: [ artifact ]
+    if: ${{ ! cancelled() && needs.artifact.result == 'success' }}
+    steps:
+      - run: |
+          true
 
   check:
     name: Check
