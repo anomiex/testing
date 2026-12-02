@@ -19,6 +19,7 @@ jobs:
     steps:
       - run: lscpu
       - run: free -h
+      - run: cat /proc/meminfo
 
   colors:
     name: Color test
