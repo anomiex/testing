@@ -1,0 +1,24 @@
+name: OIDC testing
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  job:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get token
+        id: token
+        run: |
+          TOK=$( curl -sS --fail -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r -e .value )
+          echo "token=$TOK" >> "$GITHUB_OUTPUT"
+      - name: Submit token
+        env:
+          TOK: ${{ steps.token.outputs.token }}
+          URL: ${{ vars.OIDC_TEST_URL }}
+        run: |
+          echo "::add-mask::$URL"
+          curl -sS --fail -H "Authorization: bearer $TOK" "$URL"
